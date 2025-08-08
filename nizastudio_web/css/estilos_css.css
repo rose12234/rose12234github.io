@@ -1,0 +1,93 @@
+/* CSS Document */
+
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap');
+	
+	/* Selector de etiqueta */
+body {
+  font-family: 'Inter', sans-serif; /* Usamos una fuente más moderna */
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+h1, h2 {
+  font-family: 'Comfortaa', sans-serif;
+}
+
+p {
+  color: #333;
+  margin-bottom: 1em;
+}
+
+/* Selector de clase */
+.menu {
+  list-style: none;
+  display: flex;
+  background: #333;
+  padding: 0;
+  margin: 0;
+}
+
+.menu li {
+  position: relative;
+}
+
+.menu li a {
+  display: block;
+  padding: 10px 20px;
+  color: white;
+  text-decoration: none;
+}
+
+.submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #444;
+  list-style: none;
+  min-width: 150px;
+  padding: 0;
+}
+
+/* Selector descendente y pseudo-clase */
+.menu li:hover .submenu {
+  display: block;
+}
+
+.submenu a {
+  padding: 10px;
+  color: white;
+  display: block;
+  text-decoration: none;
+}
+
+.submenu a:hover {
+  background: #555;
+}
+
+/* Estilo para imágenes del portafolio */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.galeria img {
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out;
+}
+
+.galeria img:hover {
+  transform: scale(1.05);
+}
+
+/* Selector de ID */
+#experiencia, #testimonios {
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px;
+}

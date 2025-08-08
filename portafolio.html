@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	
+  <title>Portafolio | nizastudio</title>
+	
+<!-- favicon -->
+ <link rel="shortcut icon" href="ima/favicon_nizastudio.ico" type="image/x-icon">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+<!-- Enlace a estilos css -->
+  <link rel="stylesheet" href="css/estilos_css.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Enlace a Font Awesome para los iconos de redes sociales -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* Estilos para el carrusel */
+    .carrusel-slide {
+      display: none;
+    }
+    .carrusel-slide.active {
+      display: block;
+    }
+	
+	     .menu a {
+      color: #4EBCBD; /* Color principal de las letras del menú */
+      transition: color 0.3s ease;
+    }
+    .menu a:hover {
+      color: #3aa6a7; 
+    }
+	 
+  </style>
+</head>
+<body class="bg-gray-100 font-sans">
+  <header class="bg-white text-white p-4" style="background-color: #4EBCBD;">
+    <nav class="container mx-auto flex items-center justify-between">
+   
+		 <a href="index.html" class="text-xl font-bold" style="color: #ffffff;">nizastudio</a>
+      
+      <ul class="menu flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-4">
+        <li><a href="index.html" class="hover:text-blue-400 transition-colors">Inicio</a></li>
+        <li class="relative group">
+          <a href="acerca_de _mi.html" class="hover:text-blue-400 transition-colors">Acerca de mí</a>
+          <ul class="submenu absolute hidden group-hover:block bg-gray-700 text-white p-2 mt-2 rounded shadow-lg transition-all duration-300 z-10">
+            <li><a href="acerca_de _mi.html#mision" class="block p-2 hover:bg-gray-600 transition-colors">Misión</a></li>
+            <li><a href="acerca_de _mi.html#vision" class="block p-2 hover:bg-gray-600 transition-colors">Visión</a></li>
+            <li><a href="acerca_de _mi.html#valores" class="block p-2 hover:bg-gray-600 transition-colors">Valores</a></li>
+			<li><a href="acerca_de _mi.html#filosofia" class="block p-2 hover:bg-gray-600 transition-colors">Filosofía</a></li>
+          </ul>
+        </li>
+        <li><a href="portafolio.html" class="hover:text-blue-400 transition-colors">Portafolio</a></li>
+        <li><a href="contacto.html" class="hover:text-blue-400 transition-colors">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container mx-auto mt-8 p-4">
+    <h1 class="text-4xl font-bold mb-4 text-gray-800">Portafolio</h1>
+    <section>
+      <h2 class="text-2xl font-semibold mb-6" style="color: #4EBCBD;">Galería de Proyectos</h2>
+      
+      <!-- Contenedor del carrusel -->
+      <div class="relative w-full max-w-4xl mx-auto bg-white rounded-lg shadow-xl overflow-hidden">
+        
+        <!-- Contenedor de las diapositivas -->
+        <div id="carrusel-container" class="relative">
+        </div>
+
+        <!-- Botones de navegación -->
+        <button id="prevBtn" class="absolute top-1/2 left-0 transform -translate-y-1/2 p-4 text-white bg-black bg-opacity-50 hover:bg-opacity-75 transition-colors duration-300 rounded-r-lg">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button id="nextBtn" class="absolute top-1/2 right-0 transform -translate-y-1/2 p-4 text-white bg-black bg-opacity-50 hover:bg-opacity-75 transition-colors duration-300 rounded-l-lg">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+      
+      <!-- Área para la descripción principal del proyecto -->
+      <div id="carrusel-descripcion" class="text-center mt-4 text-xl font-medium text-gray-700">
+      </div>
+    </section>
+  </main>
+
+ <footer class="text-white p-4 mt-8 text-center" style="background-color: #4EBCBD;">
+    <p class="text-sm">&copy; 2025 Nizanayeri Santiago García</p>
+    <div class="mt-4 flex justify-center space-x-4">
+      <a href="https://www.facebook.com/share/19rF1VW9XT/?mibextid=wwXIfr"  target="_blank" class="text-white hover:text-blue-400 transition-colors">
+        <i class="fab fa-facebook-f fa-2x"></i>
+      </a>
+      <a href="https://www.instagram.com" target="_blank" class="text-white hover:text-blue-400 transition-colors">
+        <i class="fab fa-instagram fa-2x"></i>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let slideIndex = 0; // Índice de la diapositiva actual
+      let slideshowInterval; // Variable para el temporizador del carrusel
+
+     
+      const proyectos = [
+		  
+        { img: "ima/cartel_3.png", desc: "Diseño de cartel social." },
+		  
+        { img: "ima/cartelmigrantes.png", desc: "Diseño de cartel social." },
+		  
+        { img: "ima/felix1.png", desc: "Diseño de cartel promocional." },
+		  
+        { img: "ima/skzcartel.png", desc: "Diseño de cartel promocional." },
+		  
+        { img: "ima/floralia.png", desc: "Diseño de portada de revista." },
+		  
+        { img: "ima/revista_1.png", desc: "Diseño editorial." },
+		  
+		{ img: "ima/revista_2.png", desc: "Diseño editorial." },
+		  
+		{ img: "ima/empaque_1.png", desc: "Diseño de empaque." },
+
+		{ img: "ima/envase_2.png", desc: "Mock up de identidad gráfica." },
+		  
+		{ img: "ima/foto1.png", desc: "Fotografía" },
+		  
+
+      ];
+
+      // Genera las diapositivas del carrusel dinámicamente
+      const carruselContainer = document.getElementById('carrusel-container');
+      proyectos.forEach((proyecto, index) => {
+        const slideDiv = document.createElement('div');
+        slideDiv.className = 'carrusel-slide w-full relative group';
+        slideDiv.innerHTML = `
+          <img src="${proyecto.img}" alt="Proyecto ${index + 1}" class="w-full h-auto object-cover rounded-lg">
+          <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <p class="text-white text-center font-semibold text-lg">${proyecto.desc}</p>
+          </div>
+        `;
+        carruselContainer.appendChild(slideDiv);
+      });
+      
+      const slides = document.getElementsByClassName("carrusel-slide");
+      const descripcionPrincipal = document.getElementById("carrusel-descripcion");
+
+      // Función para mostrar la diapositiva actual y su descripción
+      function showSlides(n) {
+        if (n >= slides.length) {
+          slideIndex = 0;
+        }    
+        if (n < 0) {
+          slideIndex = slides.length - 1;
+        }
+
+        for (let i = 0; i < slides.length; i++) {
+          slides[i].classList.remove('active');
+        }
+        
+        slides[slideIndex].classList.add('active');
+        descripcionPrincipal.textContent = proyectos[slideIndex].desc;
+      }
+
+      // Función para cambiar de diapositiva (adelante/atrás)
+      function plusSlides(n) {
+        // Detiene el carrusel automático al hacer clic en las flechas
+        clearInterval(slideshowInterval);
+        
+        slideIndex += n;
+        showSlides(slideIndex);
+        
+        // Reinicia el carrusel automático después de 5 segundos
+        startSlideshow();
+      }
+      
+      // Función para iniciar el carrusel automático
+      function startSlideshow() {
+        slideshowInterval = setInterval(() => {
+          plusSlides(1);
+        }, 5000); // 5000ms = 5 segundos
+      }
+
+      // Asigna los manejadores de eventos a los botones
+      document.getElementById('prevBtn').addEventListener('click', () => plusSlides(-1));
+      document.getElementById('nextBtn').addEventListener('click', () => plusSlides(1));
+      
+      // Muestra la primera diapositiva y comienza el carrusel
+      showSlides(slideIndex);
+      startSlideshow();
+    });
+  </script>
+</body>
+</html>
